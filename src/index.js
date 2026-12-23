@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const signatureRoutes = require("./routes/signatureRoutes");
 const songRoutes = require("./routes/songRoutes");
+const { startHourlyJob } = require("./jobs/hourlyJob");
 
 const app = express();
 
@@ -41,4 +42,5 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
+  startHourlyJob();
 });
